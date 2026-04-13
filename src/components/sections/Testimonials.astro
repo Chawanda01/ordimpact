@@ -1,0 +1,65 @@
+---
+const testimonials = [
+  {
+    name: "Marie-France D.",
+    role: "Particulière",
+    text: "Chawanda m'a accompagnée pour mon dossier de naturalisation. Tout était parfaitement organisé, j'ai obtenu ma nationalité sans stress. Merci ORD'IMPACT !",
+    stars: 5,
+  },
+  {
+    name: "Jean-Luc M.",
+    role: "Gérant TPE",
+    text: "Je confie tout mon secrétariat administratif à ORD'IMPACT depuis plusieurs mois. Gain de temps considérable, qualité irréprochable. Je recommande vivement.",
+    stars: 5,
+  },
+  {
+    name: "Aminata K.",
+    role: "Auto-entrepreneur",
+    text: "Les visuels créés pour mes réseaux sociaux sont magnifiques. Ma page professionnelle a vraiment pris un autre niveau. Réactive et professionnelle !",
+    stars: 5,
+  },
+];
+---
+
+<section class="py-20 bg-[#F8F9FB]">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Header -->
+    <div class="text-center mb-12">
+      <span class="section-tag">Témoignages</span>
+      <h2 class="font-[var(--font-heading)] text-3xl sm:text-4xl font-extrabold text-[#1A2470] mt-2 mb-3">
+        Ils nous font confiance
+      </h2>
+      <p class="text-gray-500">Des clients satisfaits qui nous recommandent.</p>
+    </div>
+
+    <!-- Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {testimonials.map(t => (
+        <article class="card p-6 flex flex-col gap-4">
+          <!-- Stars -->
+          <div class="flex gap-1" aria-label={`Note : ${t.stars} étoiles sur 5`}>
+            {Array.from({ length: t.stars }).map(() => (
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#E07B00" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+            ))}
+          </div>
+          <!-- Quote -->
+          <p class="text-gray-600 text-sm leading-relaxed italic flex-1">"{t.text}"</p>
+          <!-- Author -->
+          <div class="flex items-center gap-3 pt-2 border-t border-gray-100">
+            <div class="w-9 h-9 rounded-full bg-[#1A2470] flex items-center justify-center text-white font-bold text-sm font-[var(--font-heading)]">
+              {t.name[0]}
+            </div>
+            <div>
+              <p class="font-semibold text-sm text-gray-900 font-[var(--font-heading)]">{t.name}</p>
+              <p class="text-xs text-gray-400">{t.role}</p>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 130" fill="none" role="img" aria-label="ORD'IMPACT logo">
+  <defs>
+    <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E07B00"/>
+      <stop offset="100%" stop-color="#FF9A3C"/>
+    </linearGradient>
+    <linearGradient id="impactGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E07B00"/>
+      <stop offset="100%" stop-color="#C45C00"/>
+    </linearGradient>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#29C0EF"/>
+      <stop offset="100%" stop-color="#4DD0FF"/>
+    </linearGradient>
+    <linearGradient id="reflectionGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A8E0F4" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#A8E0F4" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ═══ ICON MARK ═══ -->
+  <g transform="translate(8, 8)">
+
+    <!-- Reflection / shadow at bottom -->
+    <ellipse cx="57" cy="107" rx="33" ry="6" fill="url(#reflectionGrad)"/>
+
+    <!-- ── Navy C-arc (large arc, 245°) ──
+         Center (57,55), R_outer=52, R_inner=36
+         Outer CCW from θ=45° to θ=-70° (large arc, sweep=0)
+         θ=45°:  outer=(93.8, 18.2), inner=(82.5, 29.6)
+         θ=-70°: outer=(74.8, 103.9), inner=(69.3,  89.0) -->
+    <path d="
+      M 93.8,18.2
+      A 52,52 0 1,0 74.8,103.9
+      L 69.3,89.0
+      A 36,36 0 1,1 82.5,29.6
+      Z
+    " fill="#1A2470"/>
+
+    <!-- ── Orange arc (80°, from θ=45° CW to θ=-35°) ──
+         θ=45°:  outer=(93.8, 18.2),  inner=(82.5, 29.6)
+         θ=-35°: outer=(99.6, 86.6), inner=(86.5, 76.7) -->
+    <path d="
+      M 93.8,18.2
+      A 52,52 0 0,1 99.6,86.6
+      L 86.5,76.7
+      A 36,36 0 0,0 82.5,29.6
+      Z
+    " fill="url(#orangeGrad)"/>
+
+    <!-- Arrow head extending from top of orange arc -->
+    <path d="M 91,20 C 96,12 103,7 108,2 L 113,14 C 109,14 104,16 101,19 Z" fill="url(#orangeGrad)"/>
+
+    <!-- ── Sky-blue arc (35°, from θ=-35° CW to θ=-70°) ──
+         θ=-35°: outer=(99.6, 86.6)
+         θ=-70°: outer=(74.8, 103.9), inner=(69.3, 89.0) -->
+    <path d="
+      M 99.6,86.6
+      A 52,52 0 0,1 74.8,103.9
+      L 69.3,89.0
+      A 36,36 0 0,0 86.5,76.7
+      Z
+    " fill="url(#skyGrad)"/>
+
+    <!-- ── Center I bar ── -->
+    <rect x="53" y="19" width="8" height="72" rx="2.5" fill="#1A2470"/>
+
+    <!-- ── Sparkles ── -->
+    <!-- Large 4-point star upper-left -->
+    <path d="M 14,32 L 15.5,26 L 17,32 L 23,33.5 L 17,35 L 15.5,41 L 14,35 L 8,33.5 Z" fill="#29C0EF"/>
+    <!-- Small 4-point star top-center -->
+    <path d="M 54,4 L 55,1 L 56,4 L 59,5 L 56,6 L 55,9 L 54,6 L 51,5 Z" fill="#E07B00" opacity="0.9"/>
+    <!-- Tiny star upper-right -->
+    <path d="M 97,7 L 97.7,5 L 98.4,7 L 100.4,7.7 L 98.4,8.4 L 97.7,10.4 L 97,8.4 L 95,7.7 Z" fill="#29C0EF" opacity="0.8"/>
+    <!-- Dots -->
+    <circle cx="5"   cy="58" r="3"   fill="#29C0EF"/>
+    <circle cx="103" cy="72" r="2"   fill="#E07B00"/>
+    <circle cx="34"  cy="5"  r="1.5" fill="#29C0EF"/>
+    <circle cx="16"  cy="82" r="1.5" fill="#FF9A3C" opacity="0.7"/>
+  </g>
+
+  <!-- ═══ TEXT: ORD'IMPACT ═══ -->
+  <text x="128" y="72" font-family="Poppins, system-ui, sans-serif" font-weight="800" font-size="46" letter-spacing="1">
+    <tspan fill="#1A2470">ORD'</tspan><tspan fill="url(#impactGrad)">IMPACT</tspan>
+  </text>
+
+  <!-- ═══ TAGLINE ═══ -->
+  <text x="129" y="96" font-family="Inter, system-ui, sans-serif" font-weight="400" font-size="13.5" fill="#6B7280" letter-spacing="0.3">
+    Mets de l'ordre. Multiplie ton impact.
+  </text>
+</svg>

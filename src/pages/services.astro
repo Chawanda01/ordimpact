@@ -1,0 +1,325 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import CTABanner from '../components/sections/CTABanner.astro';
+
+const inPersonServices = [
+  {
+    icon: `<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>`,
+    title: "Assistance administrative",
+    color: "#1A2470",
+    details: [
+      "Démarches fiscales (déclarations, régularisations)",
+      "Aides au logement (CAF, APL, logement social)",
+      "Rendez-vous en préfecture et sous-préfecture",
+      "Déclaration préalable à l'embauche (DPAE)",
+      "Démarches liées à Pôle Emploi / France Travail",
+      "Courriers officiels et administratifs",
+    ],
+  },
+  {
+    icon: `<rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-4"/>`,
+    title: "Carte grise minute",
+    color: "#E07B00",
+    details: [
+      "Immatriculation d'un véhicule neuf ou d'occasion",
+      "Changement d'adresse sur le certificat d'immatriculation",
+      "Changement de titulaire (achat/vente)",
+      "Duplicata de carte grise (perte, vol, détérioration)",
+      "Correction d'erreur sur carte grise",
+      "Suivi du dossier jusqu'à réception",
+    ],
+  },
+  {
+    icon: `<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>`,
+    title: "Cession de véhicule",
+    color: "#1A2470",
+    details: [
+      "Constitution du dossier de vente/achat",
+      "Rédaction du certificat de cession",
+      "Déclaration de cession en ligne",
+      "Vérification de la conformité des documents",
+      "Accompagnement acheteur et vendeur",
+    ],
+  },
+  {
+    icon: `<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>`,
+    title: "Procédure d'immigration",
+    color: "#29C0EF",
+    details: [
+      "Demande de titre de séjour (première demande ou renouvellement)",
+      "Demande de visa long séjour",
+      "Regroupement familial",
+      "Changement de statut migratoire",
+      "Constitution et vérification complète du dossier",
+      "Accompagnement aux rendez-vous en préfecture",
+    ],
+  },
+  {
+    icon: `<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>`,
+    title: "Dossier de naturalisation",
+    color: "#1A2470",
+    details: [
+      "Évaluation de votre éligibilité",
+      "Constitution complète du dossier",
+      "Traduction et légalisation des documents",
+      "Vérification et relecture avant dépôt",
+      "Dépôt du dossier en préfecture",
+      "Suivi de l'avancement de votre demande",
+    ],
+  },
+  {
+    icon: `<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>`,
+    title: "Duplicata de permis de conduire",
+    color: "#E07B00",
+    details: [
+      "Demande de duplicata en cas de perte",
+      "Demande en cas de vol (avec récépissé de plainte)",
+      "Remplacement pour document détérioré",
+      "Démarche ANTS (Agence Nationale des Titres Sécurisés)",
+      "Suivi de la demande",
+    ],
+  },
+  {
+    icon: `<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>`,
+    title: "Secrétariat administratif",
+    color: "#1A2470",
+    details: [
+      "Gestion du courrier entrant et sortant",
+      "Rédaction et mise en forme de documents",
+      "Classement et archivage numérique",
+      "Suivi des échéances et relances",
+      "Accompagnement TPE/PME et associations",
+      "Externalisation complète du secrétariat",
+    ],
+  },
+  {
+    icon: `<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/>`,
+    title: "Rédaction CV & lettres",
+    color: "#E07B00",
+    details: [
+      "Rédaction et mise en page de CV professionnels",
+      "Lettres de motivation personnalisées",
+      "Contrats de travail, baux, courriers juridiques",
+      "Lettres de réclamation et mise en demeure",
+      "Documents pour créateurs d'entreprise",
+    ],
+  },
+];
+
+const onlineServices = [
+  {
+    icon: `<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>`,
+    title: "Frappe de documents",
+    color: "#29C0EF",
+    details: [
+      "Saisie de tous types de documents",
+      "Mise en page professionnelle (Word, PDF)",
+      "Correction orthographique et grammaticale",
+      "Retranscription audio/manuscrit",
+      "Livraison rapide par email",
+    ],
+  },
+  {
+    icon: `<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>`,
+    title: "Création visuels & réseaux sociaux",
+    color: "#29C0EF",
+    details: [
+      "Posts et stories pour Facebook, Instagram, LinkedIn",
+      "Covers et bannières de profil",
+      "Création de templates réutilisables",
+      "Calendrier éditorial",
+      "Formats adaptés à chaque plateforme",
+    ],
+  },
+  {
+    icon: `<path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.4 4.4 3.9 6.8 4.2-.7-2.9 1.5-5.2 4.2-4.7C15.9 4.8 16.8 4 18 4a2 2 0 0 1 2 2"/>`,
+    title: "Gestion des réseaux sociaux",
+    color: "#29C0EF",
+    details: [
+      "Stratégie éditoriale personnalisée",
+      "Création et planification des publications",
+      "Animation de la communauté",
+      "Reporting mensuel des performances",
+      "Facebook, Instagram, LinkedIn, TikTok",
+    ],
+  },
+  {
+    icon: `<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>`,
+    title: "Signature email professionnelle",
+    color: "#29C0EF",
+    details: [
+      "Design personnalisé à vos couleurs",
+      "Compatible tous clients email (Gmail, Outlook...)",
+      "Intégration logo, photo, coordonnées",
+      "Liens réseaux sociaux et site web",
+      "Livraison en HTML prêt à l'emploi",
+    ],
+  },
+  {
+    icon: `<rect x="2" y="7" width="20" height="10" rx="1"/><path d="M12 7v10M2 12h20"/>`,
+    title: "Bannière",
+    color: "#29C0EF",
+    details: [
+      "Bannières Facebook, LinkedIn, YouTube",
+      "Bannières publicitaires web",
+      "En-têtes pour sites et newsletters",
+      "Formats standards et personnalisés",
+      "Fichiers HD livrés en PNG/JPG",
+    ],
+  },
+  {
+    icon: `<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/>`,
+    title: "Flyers",
+    color: "#29C0EF",
+    details: [
+      "Flyers A5 / A4 recto ou recto-verso",
+      "Design accrocheur et professionnel",
+      "Visuels pour événements, promos, services",
+      "Fichiers prêts pour impression (PDF HD)",
+      "Délai de livraison : 24 à 48h",
+    ],
+  },
+  {
+    icon: `<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M8 2v4M16 2v4"/>`,
+    title: "Carte de visite virtuelle & interactive",
+    color: "#29C0EF",
+    details: [
+      "Carte de visite numérique partageable",
+      "Accessible via lien ou QR code",
+      "Clics directs : téléphone, email, réseaux",
+      "Design personnalisé à votre image",
+      "Compatible iOS et Android",
+    ],
+  },
+  {
+    icon: `<path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>`,
+    title: "Menu interactif",
+    color: "#29C0EF",
+    details: [
+      "Menu numérique pour restaurants et hôtels",
+      "Accessible via QR code depuis smartphone",
+      "Mise à jour facile sans réimpression",
+      "Photos des plats et descriptions",
+      "Idéal pour la réglementation sanitaire",
+    ],
+  },
+  {
+    icon: `<rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/>`,
+    title: "Fiche produit",
+    color: "#29C0EF",
+    details: [
+      "Rédaction de descriptions produits percutantes",
+      "Retouche et optimisation des photos",
+      "Formatage pour plateformes e-commerce",
+      "Mots-clés SEO intégrés",
+      "Amazon, Etsy, Shopify, WooCommerce...",
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Services — ORD'IMPACT | Assistance Administrative & Numérique en Guyane"
+  description="Découvrez tous les services d'ORD'IMPACT : carte grise, naturalisation, immigration, secrétariat, flyers, réseaux sociaux, carte de visite virtuelle et bien plus à Cayenne, Guyane."
+>
+  <Header />
+  <main>
+
+    <!-- Page hero -->
+    <div class="bg-gradient-to-br from-[#0D1455] to-[#1A2470] text-white py-16 md:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <span class="inline-block text-xs font-bold tracking-widest uppercase text-[#29C0EF] bg-[#29C0EF]/15 px-4 py-1.5 rounded-full mb-4">
+          Nos services
+        </span>
+        <h1 class="font-[var(--font-heading)] text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-4">
+          Tout ce dont vous avez besoin
+        </h1>
+        <p class="text-gray-300 text-lg max-w-2xl mx-auto">
+          Services en présentiel à Cayenne et services numériques disponibles partout en France. Devis gratuit, réponse sous 24h.
+        </p>
+      </div>
+    </div>
+
+    <!-- In-person services -->
+    <section class="py-20 bg-[#F8F9FB]" id="presentiel">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <span class="section-tag">En présentiel — Cayenne</span>
+          <h2 class="font-[var(--font-heading)] text-2xl sm:text-3xl font-extrabold text-[#1A2470] mt-2">
+            Services administratifs
+          </h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {inPersonServices.map(s => (
+            <article class="card p-6">
+              <div class="flex items-start gap-4 mb-4">
+                <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style={`background: ${s.color}15;`}>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" stroke={s.color} stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                    <Fragment set:html={s.icon} />
+                  </svg>
+                </div>
+                <h3 class="font-[var(--font-heading)] text-lg font-700 text-gray-900 pt-1.5">{s.title}</h3>
+              </div>
+              <ul class="space-y-2 pl-1">
+                {s.details.map(d => (
+                  <li class="flex items-start gap-2.5 text-sm text-gray-600">
+                    <span class="w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style={`background: ${s.color}15;`}>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="none" stroke={s.color} stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true">
+                        <polyline points="20 6 9 17 4 12"/>
+                      </svg>
+                    </span>
+                    {d}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Online services -->
+    <section class="py-20 bg-white" id="en-ligne">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <span class="inline-block text-xs font-bold tracking-widest uppercase text-[#29C0EF] bg-[#29C0EF]/10 px-4 py-1.5 rounded-full mb-3">
+            Services en ligne — Partout en France
+          </span>
+          <h2 class="font-[var(--font-heading)] text-2xl sm:text-3xl font-extrabold text-[#1A2470] mt-2">
+            Services numériques &amp; créations digitales
+          </h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {onlineServices.map(s => (
+            <article class="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={`background: ${s.color}15;`}>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke={s.color} stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                    <Fragment set:html={s.icon} />
+                  </svg>
+                </div>
+                <div class="flex items-center gap-2">
+                  <h3 class="font-[var(--font-heading)] font-700 text-sm text-gray-900">{s.title}</h3>
+                  <span class="badge-online">En ligne</span>
+                </div>
+              </div>
+              <ul class="space-y-1.5">
+                {s.details.map(d => (
+                  <li class="flex items-start gap-2 text-xs text-gray-500">
+                    <span class="text-[#29C0EF] mt-0.5 flex-shrink-0">›</span>
+                    {d}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <CTABanner />
+  </main>
+  <Footer />
+</BaseLayout>

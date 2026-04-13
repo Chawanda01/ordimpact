@@ -1,0 +1,109 @@
+---
+interface Service {
+  icon: string;
+  title: string;
+  description: string;
+  online?: boolean;
+  color: string;
+}
+
+const inPerson: Service[] = [
+  {
+    icon: `<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>`,
+    title: "Assistance administrative",
+    description: "Démarches fiscales, aides au logement, DPAE, rendez-vous en préfecture, démarches d'emploi et bien plus.",
+    color: "#1A2470",
+  },
+  {
+    icon: `<rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-4"/><path d="M12 12h.01"/>`,
+    title: "Carte grise minute",
+    description: "Immatriculation rapide et efficace de votre véhicule. Gestion complète de votre dossier carte grise.",
+    color: "#E07B00",
+  },
+  {
+    icon: `<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>`,
+    title: "Cession de véhicule",
+    description: "Accompagnement dans les formalités administratives liées à la vente ou à l'achat d'un véhicule.",
+    color: "#1A2470",
+  },
+  {
+    icon: `<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>`,
+    title: "Procédure d'immigration",
+    description: "Accompagnement personnalisé dans vos démarches d'immigration : visas, titres de séjour, regroupement familial.",
+    color: "#29C0EF",
+  },
+  {
+    icon: `<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>`,
+    title: "Dossier de naturalisation",
+    description: "Constitution, vérification et dépôt de votre dossier de demande de nationalité française.",
+    color: "#1A2470",
+  },
+  {
+    icon: `<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>`,
+    title: "Duplicata permis de conduire",
+    description: "Assistance pour la demande de duplicata de votre permis de conduire en cas de perte ou vol.",
+    color: "#E07B00",
+  },
+  {
+    icon: `<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>`,
+    title: "Secrétariat administratif",
+    description: "Gestion administrative externalisée pour particuliers et TPE/PME : courriers, contrats, organisation des dossiers.",
+    color: "#1A2470",
+  },
+  {
+    icon: `<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/>`,
+    title: "Rédaction CV & lettres",
+    description: "Rédaction professionnelle de CV, lettres de motivation, contrats, courriers et documents juridiques.",
+    color: "#E07B00",
+  },
+];
+---
+
+<section id="services-presentiel" class="py-20 bg-[#F8F9FB]">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Header -->
+    <div class="text-center mb-14">
+      <span class="section-tag">Services en présentiel</span>
+      <h2 class="font-[var(--font-heading)] text-3xl sm:text-4xl font-extrabold text-[#1A2470] mt-2 mb-4">
+        Accompagnement administratif
+      </h2>
+      <p class="text-gray-500 text-lg max-w-2xl mx-auto">
+        Des experts à vos côtés pour simplifier vos démarches administratives en Guyane française.
+      </p>
+    </div>
+
+    <!-- Services grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {inPerson.map(s => (
+        <article class="card p-6 flex flex-col gap-4">
+          <!-- Icon -->
+          <div
+            class="service-icon"
+            style={`background: ${s.color}18;`}
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" stroke={s.color} stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+              <Fragment set:html={s.icon} />
+            </svg>
+          </div>
+          <!-- Content -->
+          <div>
+            <h3 class="font-[var(--font-heading)] font-700 text-base text-gray-900 mb-1.5">{s.title}</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">{s.description}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- CTA -->
+    <div class="text-center mt-10">
+      <a href="/services" class="btn-outline-navy inline-flex">
+        Voir tous les services
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+
+  </div>
+</section>

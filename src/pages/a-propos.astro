@@ -1,0 +1,166 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import CTABanner from '../components/sections/CTABanner.astro';
+
+const values = [
+  {
+    icon: `<polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>`,
+    color: "#E07B00",
+    title: "Rigueur",
+    description: "Chaque dossier est traité avec soin, méthode et précision. Nous vérifions chaque document, chaque délai, pour garantir le résultat.",
+  },
+  {
+    icon: `<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>`,
+    color: "#1A2470",
+    title: "Confidentialité",
+    description: "Vos informations personnelles, vos documents et vos démarches sont traités avec la plus stricte confidentialité, conformément au RGPD.",
+  },
+  {
+    icon: `<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>`,
+    color: "#E07B00",
+    title: "Accessibilité",
+    description: "Nos services sont pensés pour être accessibles à tous — particuliers, associations, micro-entreprises — avec des tarifs adaptés.",
+  },
+  {
+    icon: `<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>`,
+    color: "#1A2470",
+    title: "Bienveillance",
+    description: "Nous accueillons chaque client sans jugement, dans un esprit d'écoute et de bienveillance. Votre situation est unique, notre accompagnement aussi.",
+  },
+  {
+    icon: `<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>`,
+    color: "#E07B00",
+    title: "Réactivité",
+    description: "Réponse garantie sous 24h à toute demande. Nous savons que dans l'administratif, les délais comptent.",
+  },
+  {
+    icon: `<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>`,
+    color: "#1A2470",
+    title: "Impact",
+    description: "ORD'IMPACT existe pour que votre vie soit plus simple, vos projets avancent et votre activité se développe. C'est notre raison d'être.",
+  },
+];
+---
+
+<BaseLayout
+  title="À propos — ORD'IMPACT | Accompagnement Administratif en Guyane française"
+  description="ORD'IMPACT est une micro-entreprise basée à Cayenne (Guyane française), fondée par Chawanda. Découvrez notre histoire, nos valeurs et notre engagement pour vous."
+>
+  <Header />
+  <main>
+
+    <!-- Hero -->
+    <div class="bg-gradient-to-br from-[#0D1455] to-[#1A2470] text-white py-16 md:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <span class="inline-block text-xs font-bold tracking-widest uppercase text-[#E07B00] bg-[#E07B00]/15 px-4 py-1.5 rounded-full mb-4">
+          À propos
+        </span>
+        <h1 class="font-[var(--font-heading)] text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-4">
+          ORD'IMPACT, c'est qui ?
+        </h1>
+        <p class="text-gray-300 text-lg max-w-2xl mx-auto">
+          Une micro-entreprise guyanaise, une passion pour l'organisation et un engagement pour vous simplifier la vie.
+        </p>
+      </div>
+    </div>
+
+    <!-- Story section -->
+    <section class="py-20 bg-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+
+          <!-- Visual -->
+          <div class="relative">
+            <div class="bg-gradient-to-br from-[#1A2470] to-[#0D1455] rounded-2xl p-10 flex flex-col items-center justify-center aspect-[4/3]">
+              <img src="/images/logo.svg" alt="ORD'IMPACT" width="260" height="65" class="h-16 w-auto brightness-0 invert mb-6" />
+              <p class="text-gray-300 text-sm italic text-center">
+                "Mets de l'ordre.<br/>Multiplie ton impact."
+              </p>
+            </div>
+            <!-- Info cards -->
+            <div class="absolute -bottom-5 -right-5 bg-white rounded-xl border border-gray-100 shadow-lg p-4">
+              <p class="text-xs text-gray-500 mb-1">SIRET</p>
+              <p class="font-mono text-sm font-bold text-[#1A2470]">103 314 258 00015</p>
+            </div>
+          </div>
+
+          <!-- Text -->
+          <div>
+            <span class="section-tag">Notre histoire</span>
+            <h2 class="font-[var(--font-heading)] text-2xl sm:text-3xl font-extrabold text-[#1A2470] mt-2 mb-5">
+              Née d'une conviction
+            </h2>
+            <div class="space-y-4 text-gray-600 leading-relaxed">
+              <p>
+                <strong class="text-[#1A2470]">ORD'IMPACT</strong> est une micro-entreprise d'accompagnement et d'organisation administrative créée à <strong>Cayenne, en Guyane française</strong>.
+              </p>
+              <p>
+                Fondée par <strong class="text-[#1A2470]">Chawanda</strong>, ORD'IMPACT est née d'une conviction simple : les démarches administratives ne devraient pas être un obstacle à vos projets de vie. Trop souvent, des personnes renoncent à des droits, ratent des opportunités ou perdent un temps précieux face à la complexité des procédures.
+              </p>
+              <p>
+                Que vous soyez un particulier qui a besoin d'aide pour une demande de titre de séjour, un entrepreneur qui cherche à déléguer son secrétariat, ou une boutique qui veut améliorer sa présence en ligne — <strong>ORD'IMPACT est là pour vous accompagner, de A à Z.</strong>
+              </p>
+              <p>
+                Notre positionnement est clair : un service <strong class="text-[#E07B00]">premium, accessible, humain</strong>. Pas une plateforme, pas un robot — une vraie personne qui prend le temps de comprendre votre situation et de trouver la meilleure solution pour vous.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values -->
+    <section class="py-20 bg-[#F8F9FB]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <span class="section-tag">Nos valeurs</span>
+          <h2 class="font-[var(--font-heading)] text-3xl sm:text-4xl font-extrabold text-[#1A2470] mt-2">
+            Ce qui nous guide
+          </h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {values.map(v => (
+            <div class="card p-6">
+              <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style={`background: ${v.color}15;`}>
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" stroke={v.color} stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                  <Fragment set:html={v.icon} />
+                </svg>
+              </div>
+              <h3 class="font-[var(--font-heading)] font-700 text-base text-gray-900 mb-2">{v.title}</h3>
+              <p class="text-gray-500 text-sm leading-relaxed">{v.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Info légale -->
+    <section class="py-14 bg-white">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="font-[var(--font-heading)] text-xl font-bold text-[#1A2470] mb-6">Informations légales</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
+          {[
+            { label: "Raison sociale", value: "ORD'IMPACT" },
+            { label: "Statut", value: "Micro-entreprise (auto-entrepreneur)" },
+            { label: "SIRET", value: "103 314 258 00015" },
+            { label: "Dirigeante", value: "Chawanda" },
+            { label: "Adresse", value: "44 Rue Albert Darnal, 97300 Cayenne" },
+            { label: "Email", value: "ordimpact@gmail.com" },
+            { label: "Téléphone", value: "0694 47 33 22" },
+            { label: "Zone d'activité", value: "Guyane française & toute la France (en ligne)" },
+          ].map(item => (
+            <div class="bg-[#F8F9FB] rounded-xl px-5 py-4">
+              <p class="text-xs text-gray-400 uppercase tracking-wide mb-1">{item.label}</p>
+              <p class="text-sm font-medium text-gray-900">{item.value}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <CTABanner />
+  </main>
+  <Footer />
+</BaseLayout>
